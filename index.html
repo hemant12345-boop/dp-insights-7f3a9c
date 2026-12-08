@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bailey · Clips Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B111E; --surf:#121A2A; --surf2:#19243a; --line:rgba(255,255,255,.09);
+  --pink:#E82F77; --pink-soft:rgba(232,47,119,.16); --blush:#F8C8DC;
+  --text:#F2F5FA; --muted:#8C99AF; --good:#36C98B;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--navy); color:var(--text);
+  font-family:Sora,system-ui,-apple-system,sans-serif;
+  line-height:1.5; padding:28px 18px 80px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{margin-bottom:34px}
+.hi{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.02em}
+.hi span{color:var(--pink)}
+.sub{color:var(--muted);font-size:15px;margin-top:7px;max-width:62ch}
+.stamp{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  font-size:12.5px;color:var(--muted);background:var(--surf);
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+
+/* ---------- section ---------- */
+section{margin-top:38px}
+h2{
+  font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+
+/* ---------- KPI tiles ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px}
+.kpi .n{font-size:clamp(28px,4.4vw,38px);font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.kpi .k{font-size:12.5px;color:var(--muted);margin-top:3px}
+
+/* ---------- ranked list ---------- */
+.rank{display:flex;flex-direction:column;gap:2px}
+.row{
+  display:grid;grid-template-columns:26px 52px 1fr auto;gap:13px;align-items:center;
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r);
+  padding:11px 15px;text-decoration:none;color:inherit;transition:background .15s;
+}
+.row:hover{background:var(--surf2)}
+.pos{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--surf2)}
+.meta{min-width:0}
+.t{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tags{font-size:11.5px;color:var(--muted);margin-top:3px}
+.bar{height:5px;border-radius:0 4px 4px 0;background:var(--pink);margin-top:7px;min-width:3px}
+.v{text-align:right}
+.v b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;display:block}
+.v small{font-size:11px;color:var(--muted)}
+
+/* ---------- page cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
+.card{
+  background:var(--surf);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px;display:flex;flex-direction:column;gap:11px;
+  text-decoration:none;color:inherit;transition:border-color .15s;
+}
+.card:hover{border-color:rgba(232,47,119,.42)}
+.h{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-4px}
+.pill{align-self:flex-start;font-size:9.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--blush);background:var(--pink-soft);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.big{font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.big em{font-size:12px;font-weight:600;font-style:normal;color:var(--muted);margin-left:5px}
+.mini{display:flex;gap:13px;border-top:1px solid var(--line);padding-top:10px}
+.mini div{font-size:11px;color:var(--muted);white-space:nowrap}
+.mini b{display:block;color:var(--text);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.off{opacity:.5}
+.soon{font-size:12px;color:var(--muted);font-style:italic}
+
+/* ---------- notes ---------- */
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.notes{grid-template-columns:1fr}}
+.pad{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:17px;display:flex;flex-direction:column}
+.pad.mine{border-color:rgba(232,47,119,.3)}
+.pad h3{font-size:14px;font-weight:700;margin-bottom:3px}
+.pad p.note{font-size:12.5px;color:var(--muted);margin-bottom:13px}
+.list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;min-height:34px}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--surf2);border-radius:10px;padding:10px 12px}
+.item.done .tx{text-decoration:line-through;color:var(--muted)}
+.item input{margin-top:3px;accent-color:var(--pink);cursor:pointer;flex-shrink:0}
+.tx{font-size:13.5px;flex:1;word-break:break-word}
+.ago{font-size:10.5px;color:var(--muted);white-space:nowrap;margin-top:2px}
+.empty{font-size:13px;color:var(--muted);font-style:italic;padding:4px 0}
+.compose{display:flex;gap:8px;margin-top:auto}
+textarea{
+  flex:1;background:var(--navy);color:var(--text);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-family:inherit;font-size:13.5px;
+  resize:vertical;min-height:42px;
+}
+textarea:focus{outline:none;border-color:var(--pink)}
+button{
+  background:var(--pink);color:#fff;border:0;border-radius:10px;padding:0 17px;
+  font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+button:disabled{opacity:.45;cursor:default}
+
+.warn{background:rgba(232,47,119,.1);border:1px solid rgba(232,47,119,.35);
+  border-radius:10px;padding:11px 14px;font-size:12.5px;margin-top:12px}
+footer{margin-top:46px;padding-top:20px;border-top:1px solid var(--line);
+  font-size:12.5px;color:var(--muted);text-align:center}
+footer b{color:var(--blush)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="hi">Hey <span id="who">Bailey</span> 👋</div>
+  <p class="sub" id="intro">Everything your clipping pages did, in one place. I keep this updated for you — scroll down and tell me what you want more of.</p>
+  <div class="stamp"><span class="dot"></span><span id="stamp">loading…</span></div>
+</header>
+
+<section>
+  <h2>The numbers</h2>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section>
+  <h2>Best performing right now</h2>
+  <div class="rank" id="top"></div>
+</section>
+
+<section>
+  <h2>Instagram pages</h2>
+  <div class="grid" id="ig"></div>
+</section>
+
+<section>
+  <h2>YouTube channels</h2>
+  <div class="grid" id="yt"></div>
+</section>
+
+<section>
+  <h2>Between us</h2>
+  <div class="notes">
+    <div class="pad">
+      <h3>What's on your mind</h3>
+      <p class="note">Drop anything here — an idea, a video to clip, something to change. I read it every morning.</p>
+      <div class="list" id="bList"></div>
+      <div class="compose">
+        <textarea id="bText" placeholder="Type it here…" maxlength="500"></textarea>
+        <button id="bSend">Send</button>
+      </div>
+    </div>
+    <div class="pad mine">
+      <h3>From Hemant</h3>
+      <p class="note" id="hNote">What I'm working on and what's coming next.</p>
+      <div class="list" id="hList"></div>
+      <div class="compose" id="hCompose" style="display:none">
+        <textarea id="hText" placeholder="Note to Bailey…" maxlength="500"></textarea>
+        <button id="hSend">Post</button>
+      </div>
+    </div>
+  </div>
+  <div id="ttl" style="font-size:12px;color:var(--muted);margin-top:11px"></div>
+</section>
+
+<div id="warn"></div>
+
+<footer>Made for <b id="brand">Digitally Purposed</b> · refreshed automatically, twice a day</footer>
+</div>
+
+<script>
+/* ==== 1 of 2 things to fill in: paste your Apps Script /exec URL here ==== */
+const NOTES_URL = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE";
+/* ======================================================================== */
+
+const HEMANT = new URLSearchParams(location.search).has('h');
+const $ = id => document.getElementById(id);
+
+const fmt = n => {
+  n = Number(n) || 0;
+  if (n >= 1e6) return (n/1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/,'') + 'M';
+  if (n >= 1e3) return (n/1e3).toFixed(n >= 1e4 ? 0 : 1).replace(/\.0$/,'') + 'K';
+  return String(n);
+};
+const ago = ms => {
+  const m = Math.floor((Date.now() - ms) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return m + 'm ago';
+  return Math.floor(m/60) + 'h ago';
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------------- stats ---------------- */
+fetch('data.json?t=' + Date.now())
+  .then(r => r.json())
+  .then(render)
+  .catch(() => $('stamp').textContent = 'stats not published yet');
+
+function render(d) {
+  const c = d.client || {};
+  if (c.name)  { $('who').textContent = c.name; document.title = c.name + ' · Clips Dashboard'; }
+  if (c.brand) $('brand').textContent = c.brand;
+
+  const up = new Date(d.updated);
+  const next = new Date(up.getTime() + (d.refresh_hours || 12) * 3600e3);
+  $('stamp').textContent =
+    'Updated ' + ago(up.getTime()) + ' · next refresh ' +
+    next.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+
+  const t = d.totals || {};
+  $('kpis').innerHTML = [
+    [fmt(t.followers), 'followers across all pages'],
+    [fmt(t.views_7d),  'views in the last 7 days'],
+    [fmt(t.posts),     'clips published'],
+    [t.pages_live + '/' + t.pages_total, 'pages live']
+  ].map(([n,k]) => `<div class="kpi"><div class="n">${n}</div><div class="k">${k}</div></div>`).join('');
+
+  /* best performing — single-hue bars, length = share of the top post */
+  const top = d.top || [];
+  const max = Math.max(1, ...top.map(p => p.views || 0));
+  $('top').innerHTML = top.length ? top.map((p, i) => {
+    const bits = [p.platform === 'instagram' ? 'Instagram' : 'YouTube', p.page];
+    if (p.likes)  bits.push(fmt(p.likes) + ' likes');
+    if (p.saves)  bits.push(fmt(p.saves) + ' saves');
+    return `<a class="row" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="pos">${i+1}</div>
+      ${p.thumb ? `<img class="thumb" src="${esc(p.thumb)}" alt="" loading="lazy">` : '<div class="thumb"></div>'}
+      <div class="meta">
+        <div class="t">${esc(p.title)}</div>
+        <div class="tags">${bits.map(esc).join(' · ')}</div>
+        <div class="bar" style="width:${Math.max(3, (p.views/max)*100)}%"></div>
+      </div>
+      <div class="v"><b>${fmt(p.views)}</b><small>views</small></div>
+    </a>`;
+  }).join('') : '<div class="empty">Nothing published yet — this fills up as the clips go live.</div>';
+
+  $('ig').innerHTML = (d.instagram || []).map(card).join('');
+  $('yt').innerHTML = (d.youtube  || []).map(card).join('');
+
+  if (HEMANT) {
+    const w = [...(d.warnings || [])];
+    (d.instagram || []).forEach(p => {
+      if (p.token_days_left != null && p.token_days_left < 10)
+        w.push(`@${p.handle}: Instagram token expires in ${p.token_days_left} days — reconnect it.`);
+    });
+    if (w.length) $('warn').innerHTML =
+      `<div class="warn"><b>Admin</b><br>${w.map(esc).join('<br>')}</div>`;
+  }
+}
+
+function card(p) {
+  const yt = p.platform === 'youtube';
+  const name = p.handle ? (yt ? p.handle : '@' + p.handle) : p.label;
+  const head = `<span class="pill">${esc(p.style||'')}</span>
+    <div class="h" title="${esc(name)}">${esc(name)}</div>
+    <div class="big">${fmt(p.followers)}<em>${yt ? 'subs' : 'followers'}</em></div>`;
+
+  if (!p.connected) return `<div class="card off">${head}
+    <div class="soon">${esc(p.note || 'not connected yet')}</div></div>`;
+
+  return `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${head}
+    <div class="mini">
+      <div><b>${fmt(p.views_7d)}</b>7d views</div>
+      <div><b>${fmt(p.avg_views)}</b>avg/clip</div>
+      <div><b>${fmt(p.posts)}</b>posted</div>
+    </div></a>`;
+}
+
+/* ---------------- notes ---------------- */
+const ready = NOTES_URL.startsWith('http');
+if (HEMANT) { $('hCompose').style.display = 'flex'; $('hNote').textContent = 'Visible to Bailey. Clears after 12 hours.'; }
+
+function drawNotes(res) {
+  const ttl = res.ttlHours || 12;
+  $('ttl').textContent = `Notes here clear themselves after ${ttl} hours, so this stays a short list — not an inbox.`;
+  for (const [who, box] of [['bailey','bList'], ['hemant','hList']]) {
+    const mine = res.notes.filter(n => n.author === who).sort((a,b) => b.ts - a.ts);
+    const canTick = HEMANT || who === 'bailey';
+    $(box).innerHTML = mine.length ? mine.map(n => `
+      <div class="item ${n.done ? 'done' : ''}">
+        <input type="checkbox" ${n.done ? 'checked' : ''} ${canTick ? '' : 'disabled'}
+               onchange="toggle(${n.ts})">
+        <span class="tx">${esc(n.text)}</span>
+        <span class="ago">${ago(n.ts)}</span>
+      </div>`).join('')
+      : `<div class="empty">${who === 'bailey' ? 'Nothing yet — the box below is yours.' : 'No notes from me right now.'}</div>`;
+  }
+}
+
+async function call(payload) {
+  // plain-text body keeps this a simple request, so no CORS preflight
+  const r = await fetch(NOTES_URL, { method: 'POST', body: JSON.stringify(payload) });
+  const res = await r.json();
+  if (res.ok) drawNotes(res);
+  return res;
+}
+
+window.toggle = ts => ready && call({ action: 'toggle', ts });
+
+function wire(btn, box, author) {
+  const send = async () => {
+    const text = $(box).value.trim();
+    if (!text || !ready) return;
+    $(btn).disabled = true;
+    $(box).value = '';
+    await call({ action: 'add', author, text });
+    $(btn).disabled = false;
+  };
+  $(btn).onclick = send;
+  $(box).onkeydown = e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) send(); };
+}
+wire('bSend', 'bText', 'bailey');
+wire('hSend', 'hText', 'hemant');
+
+if (ready) {
+  fetch(NOTES_URL).then(r => r.json()).then(res => { if (res.ok) drawNotes(res); })
+    .catch(() => $('ttl').textContent = "Notes aren't connected yet.");
+} else {
+  $('ttl').textContent = 'Notes not set up yet — paste the Apps Script URL into index.html.';
+}
+</script>
+</body>
+</html>

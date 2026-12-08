@@ -1,0 +1,108 @@
+{
+ "client": {
+  "name": "Bailey",
+  "brand": "Digitally Purposed",
+  "manager": "Hemant",
+  "funnel_url": "https://www.digitallypurposed.com/free-course-coaching"
+ },
+ "updated": "2026-12-08T05:42:34+00:00",
+ "refresh_hours": 12,
+ "totals": {
+  "followers": 0,
+  "views_7d": 0,
+  "posts": 0,
+  "pages_live": 0,
+  "pages_total": 10
+ },
+ "instagram": [
+  {
+   "platform": "instagram",
+   "label": "AI",
+   "style": "Studio",
+   "handle": "baileyvann.ai",
+   "url": "https://instagram.com/baileyvann.ai",
+   "connected": false,
+   "followers": 0,
+   "note": "setting up"
+  },
+  {
+   "platform": "instagram",
+   "label": "Income",
+   "style": "Money Breakdown",
+   "handle": "baileyvann.income",
+   "url": "https://instagram.com/baileyvann.income",
+   "connected": false,
+   "followers": 0,
+   "note": "setting up"
+  },
+  {
+   "platform": "instagram",
+   "label": "Tips",
+   "style": "Step-by-Step",
+   "handle": "baileyvann.tips",
+   "url": "https://instagram.com/baileyvann.tips",
+   "connected": false,
+   "followers": 0,
+   "note": "setting up"
+  },
+  {
+   "platform": "instagram",
+   "label": "Sell with AI",
+   "style": "Loud",
+   "handle": "bailey.sellwithai",
+   "url": "https://instagram.com/bailey.sellwithai",
+   "connected": false,
+   "followers": 0,
+   "note": "setting up"
+  },
+  {
+   "platform": "instagram",
+   "label": "Learn",
+   "style": "Soft Aesthetic",
+   "handle": "learnwithbaileyvann",
+   "url": "https://instagram.com/learnwithbaileyvann",
+   "connected": false,
+   "followers": 0,
+   "note": "setting up"
+  }
+ ],
+ "youtube": [
+  {
+   "platform": "youtube",
+   "label": "Clips",
+   "style": "Studio",
+   "connected": false,
+   "note": "channel not created yet"
+  },
+  {
+   "platform": "youtube",
+   "label": "Income",
+   "style": "Money Breakdown",
+   "connected": false,
+   "note": "channel not created yet"
+  },
+  {
+   "platform": "youtube",
+   "label": "Tips",
+   "style": "Step-by-Step",
+   "connected": false,
+   "note": "channel not created yet"
+  },
+  {
+   "platform": "youtube",
+   "label": "Shorts",
+   "style": "Loud",
+   "connected": false,
+   "note": "channel not created yet"
+  },
+  {
+   "platform": "youtube",
+   "label": "Learn",
+   "style": "Soft Aesthetic",
+   "connected": false,
+   "note": "channel not created yet"
+  }
+ ],
+ "top": [],
+ "warnings": []
+}
