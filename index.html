@@ -298,12 +298,21 @@ function drawNotes(res) {
   }
 }
 
+const say = m => { $('ttl').textContent = m; };
+
 async function call(payload) {
   // plain-text body keeps this a simple request, so no CORS preflight
-  const r = await fetch(NOTES_URL, { method: 'POST', body: JSON.stringify(payload) });
-  const res = await r.json();
-  if (res.ok) drawNotes(res);
-  return res;
+  try {
+    const r = await fetch(NOTES_URL, { method: 'POST', body: JSON.stringify(payload) });
+    const res = await r.json();
+    if (res.ok) drawNotes(res);
+    else say('Notes error: ' + (res.error || 'unknown'));
+    return res;
+  } catch (e) {
+    say('Could not reach the notes script (' + e.message + '). Check the deployment is set to "Anyone".');
+    console.error('notes call failed', e);
+    return { ok: false };
+  }
 }
 
 window.toggle = ts => ready && call({ action: 'toggle', ts });
@@ -311,10 +320,13 @@ window.toggle = ts => ready && call({ action: 'toggle', ts });
 function wire(btn, box, author) {
   const send = async () => {
     const text = $(box).value.trim();
-    if (!text || !ready) return;
+    if (!text) return;
+    if (!ready) return say('Notes URL not in this build yet — wait for the deploy and hard-refresh.');
     $(btn).disabled = true;
+    const keep = $(box).value;
     $(box).value = '';
-    await call({ action: 'add', author, text });
+    const res = await call({ action: 'add', author, text });
+    if (!res.ok) $(box).value = keep;
     $(btn).disabled = false;
   };
   $(btn).onclick = send;
