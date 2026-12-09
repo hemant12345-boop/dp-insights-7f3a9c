@@ -25,12 +25,8 @@ jobs:
 
       - name: Fetch stats
         env:
-          YT_API_KEY:          ${{ secrets.YT_API_KEY }}
-          IG_TOKEN_AI:         ${{ secrets.IG_TOKEN_AI }}
-          IG_TOKEN_INCOME:     ${{ secrets.IG_TOKEN_INCOME }}
-          IG_TOKEN_TIPS:       ${{ secrets.IG_TOKEN_TIPS }}
-          IG_TOKEN_SELLWITHAI: ${{ secrets.IG_TOKEN_SELLWITHAI }}
-          IG_TOKEN_LEARN:      ${{ secrets.IG_TOKEN_LEARN }}
+          YT_API_KEY:      ${{ secrets.YT_API_KEY }}
+          IG_SYSTEM_TOKEN: ${{ secrets.IG_SYSTEM_TOKEN }}
         run: python scripts/fetch_stats.py
 
       - name: Commit if changed

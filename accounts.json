@@ -7,47 +7,37 @@
   },
   "refresh_hours": 12,
 
-  "_comment_instagram": "handle = the @name without the @. token_secret = name of the GitHub Secret holding that account's long-lived Instagram token. Leave token_secret empty until the Meta app is set up; the card will then show the manual_* numbers instead.",
+  "_comment_instagram": "One system-user token in the IG_SYSTEM_TOKEN secret covers all of these. ig_id is the Instagram account ID from the Bailey Clips business portfolio.",
   "instagram": [
     {
       "handle": "baileyvann.ai",
       "label": "AI",
       "style": "Studio",
-      "token_secret": "IG_TOKEN_AI",
-      "manual_followers": 0,
-      "manual_note": "setting up"
+      "ig_id": "17841433437340614"
     },
     {
       "handle": "baileyvann.income",
       "label": "Income",
       "style": "Money Breakdown",
-      "token_secret": "IG_TOKEN_INCOME",
-      "manual_followers": 0,
-      "manual_note": "setting up"
+      "ig_id": "17841480330083151"
     },
     {
       "handle": "baileyvann.tips",
       "label": "Tips",
       "style": "Step-by-Step",
-      "token_secret": "IG_TOKEN_TIPS",
-      "manual_followers": 0,
-      "manual_note": "setting up"
+      "ig_id": "17841454537257448"
     },
     {
       "handle": "bailey.sellwithai",
       "label": "Sell with AI",
       "style": "Loud",
-      "token_secret": "IG_TOKEN_SELLWITHAI",
-      "manual_followers": 0,
-      "manual_note": "setting up"
+      "ig_id": "17841446163376031"
     },
     {
       "handle": "learnwithbaileyvann",
       "label": "Learn",
       "style": "Soft Aesthetic",
-      "token_secret": "IG_TOKEN_LEARN",
-      "manual_followers": 0,
-      "manual_note": "setting up"
+      "ig_id": "17841434076867251"
     }
   ],
 

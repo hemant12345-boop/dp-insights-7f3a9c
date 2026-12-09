@@ -3,14 +3,16 @@
 Builds data.json for the client dashboard.
 
 Reads accounts.json, pulls YouTube (Data API v3) and Instagram
-(Graph API with Instagram Login) stats, writes data.json.
+(Graph API via a business-portfolio system-user token), writes data.json.
 
 Everything degrades gracefully: a missing key, token or channel id
 never fails the run - that card just shows as "not connected yet".
 
 Env:
-  YT_API_KEY          YouTube Data API v3 key
-  IG_TOKEN_<NAME>     one long-lived Instagram token per page
+  YT_API_KEY        YouTube Data API v3 key
+  IG_SYSTEM_TOKEN   system-user token from the Bailey Clips portfolio,
+                    with instagram_basic + instagram_manage_insights,
+                    covering all 5 Instagram accounts
 """
 
 import json
@@ -26,14 +28,14 @@ CONFIG = os.path.join(ROOT, "accounts.json")
 OUT = os.path.join(ROOT, "data.json")
 
 YT = "https://www.googleapis.com/youtube/v3"
-IG = "https://graph.instagram.com"
-UA = {"User-Agent": "bailey-dash/1.0"}
+GRAPH = "https://graph.facebook.com/v23.0"
+UA = {"User-Agent": "bailey-dash/2.0"}
 
 warnings = []
 
 
-def get(url, params):
-    """GET json. Returns None on any failure, and records a warning."""
+def get(url, params, quiet=False):
+    """GET json. Returns None on any failure, recording a warning."""
     full = url + "?" + urllib.parse.urlencode(params)
     try:
         req = urllib.request.Request(full, headers=UA)
@@ -45,9 +47,11 @@ def get(url, params):
             msg = body.get("error", {}).get("message", str(e))
         except Exception:
             msg = str(e)
-        warnings.append(f"{url.rsplit('/', 1)[-1]}: {msg}")
+        if not quiet:
+            warnings.append(f"{url.rsplit('/', 1)[-1]}: {msg}")
     except Exception as e:  # noqa: BLE001
-        warnings.append(f"{url.rsplit('/', 1)[-1]}: {e}")
+        if not quiet:
+            warnings.append(f"{url.rsplit('/', 1)[-1]}: {e}")
     return None
 
 
@@ -190,53 +194,72 @@ def fetch_youtube(cfg):
 
 # -------------------------------------------------------------- Instagram
 
+# Metric names shift between API versions and media types, so try the
+# richest set first and fall back rather than losing the whole call.
+METRIC_SETS = [
+    "views,reach,saved,shares",
+    "reach,saved,shares",
+    "reach,saved",
+    "reach",
+]
+
+
+def media_insights(media_id, token):
+    for i, metrics in enumerate(METRIC_SETS):
+        res = get(
+            f"{GRAPH}/{media_id}/insights",
+            {"metric": metrics, "access_token": token},
+            quiet=(i < len(METRIC_SETS) - 1),
+        )
+        if res and res.get("data"):
+            out = {}
+            for row in res["data"]:
+                try:
+                    out[row["name"]] = row["values"][0]["value"]
+                except (KeyError, IndexError):
+                    out[row["name"]] = 0
+            return out
+    return {}
+
 
 def fetch_instagram(cfg):
+    token = os.environ.get("IG_SYSTEM_TOKEN", "").strip()
     cards, posts = [], []
 
-    for p in cfg["instagram"]:
-        secret = (p.get("token_secret") or "").strip()
-        token = os.environ.get(secret, "").strip() if secret else ""
+    if not token:
+        warnings.append("IG_SYSTEM_TOKEN missing - Instagram cards not updated")
 
-        if not token:
+    for p in cfg["instagram"]:
+        ig_id = (p.get("ig_id") or "").strip()
+        base = {
+            "platform": "instagram",
+            "label": p["label"],
+            "style": p.get("style", ""),
+            "handle": p["handle"],
+            "url": f"https://instagram.com/{p['handle']}",
+        }
+
+        if not token or not ig_id:
             cards.append(
-                {
-                    "platform": "instagram",
-                    "label": p["label"],
-                    "style": p.get("style", ""),
-                    "handle": p["handle"],
-                    "url": f"https://instagram.com/{p['handle']}",
-                    "connected": False,
-                    "followers": num(p.get("manual_followers")),
-                    "note": p.get("manual_note", "not connected yet"),
-                }
+                {**base, "connected": False, "followers": 0,
+                 "note": "not connected yet"}
             )
             continue
 
         me = get(
-            f"{IG}/me",
-            {
-                "fields": "id,username,followers_count,media_count",
-                "access_token": token,
-            },
+            f"{GRAPH}/{ig_id}",
+            {"fields": "username,followers_count,media_count",
+             "access_token": token},
         )
         if not me:
             cards.append(
-                {
-                    "platform": "instagram",
-                    "label": p["label"],
-                    "style": p.get("style", ""),
-                    "handle": p["handle"],
-                    "url": f"https://instagram.com/{p['handle']}",
-                    "connected": False,
-                    "followers": num(p.get("manual_followers")),
-                    "note": "token expired - needs reconnect",
-                }
+                {**base, "connected": False, "followers": 0,
+                 "note": "token or permissions issue"}
             )
             continue
 
         media = get(
-            f"{IG}/me/media",
+            f"{GRAPH}/{ig_id}/media",
             {
                 "fields": (
                     "id,caption,media_type,media_product_type,permalink,"
@@ -251,19 +274,12 @@ def fetch_instagram(cfg):
         reach_7d = 0
         seen = []
         for m in (media or {}).get("data", []):
-            ins = get(
-                f"{IG}/{m['id']}/insights",
-                {"metric": "views,reach,saved,shares", "access_token": token},
-            )
-            vals = {}
-            for row in (ins or {}).get("data", []):
-                try:
-                    vals[row["name"]] = row["values"][0]["value"]
-                except (KeyError, IndexError):
-                    vals[row["name"]] = 0
-
+            vals = media_insights(m["id"], token)
             views = num(vals.get("views"))
             reach = num(vals.get("reach"))
+            # Older media may report no views; reach is the usable floor.
+            if not views:
+                views = reach
             seen.append(views)
             if iso_days_ago(m.get("timestamp"), 7):
                 views_7d += views
@@ -287,20 +303,9 @@ def fetch_instagram(cfg):
                 }
             )
 
-        # token lifetime, for the admin warning only
-        days_left = None
-        ref = get(
-            f"{IG}/refresh_access_token",
-            {"grant_type": "ig_refresh_token", "access_token": token},
-        )
-        if ref and "expires_in" in ref:
-            days_left = round(num(ref["expires_in"]) / 86400)
-
         cards.append(
             {
-                "platform": "instagram",
-                "label": p["label"],
-                "style": p.get("style", ""),
+                **base,
                 "handle": me.get("username", p["handle"]),
                 "url": f"https://instagram.com/{me.get('username', p['handle'])}",
                 "connected": True,
@@ -309,7 +314,6 @@ def fetch_instagram(cfg):
                 "views_7d": views_7d,
                 "reach_7d": reach_7d,
                 "avg_views": round(sum(seen) / len(seen)) if seen else 0,
-                "token_days_left": days_left,
             }
         )
 
