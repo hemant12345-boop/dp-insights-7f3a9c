@@ -43,10 +43,10 @@
 
   "_comment_youtube": "channel_id starts with UC... Find it at youtube.com/account_advanced while logged into that channel. Leave blank until the channel exists.",
   "youtube": [
-    { "channel_id": "", "label": "Clips", "style": "Studio" },
-    { "channel_id": "", "label": "Income", "style": "Money Breakdown" },
-    { "channel_id": "", "label": "Tips", "style": "Step-by-Step" },
-    { "channel_id": "", "label": "Shorts", "style": "Loud" },
-    { "channel_id": "", "label": "Learn", "style": "Soft Aesthetic" }
+    { "channel_id": "UCa8pX1d372b-eSgZg2W3gSQ", "label": "Clips", "style": "Studio" },
+    { "channel_id": "UCdZ02uQJI8cBFGy2t9BwemA", "label": "Online Business", "style": "Money Breakdown" },
+    { "channel_id": "UCUbL1RjlUWJ8mcyeiYS4BAg", "label": "Sell With AI", "style": "Loud" },
+    { "channel_id": "UCqj6vZuDBPWA7MfXath6VBQ", "label": "Shorts", "style": "Step-by-Step" },
+    { "channel_id": "UCJLlDKUEoHYkj7qUotwch7w", "label": "Learn", "style": "Soft Aesthetic" }
   ]
 }
