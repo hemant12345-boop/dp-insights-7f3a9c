@@ -5,13 +5,13 @@
   "manager": "Hemant",
   "funnel_url": "https://www.digitallypurposed.com/free-course-coaching"
  },
- "updated": "2026-12-09T04:07:07+00:00",
+ "updated": "2026-12-09T04:32:47+00:00",
  "refresh_hours": 12,
  "totals": {
-  "followers": 8,
-  "views_7d": 845,
-  "posts": 68,
-  "pages_live": 5,
+  "followers": 10,
+  "views_7d": 2444,
+  "posts": 113,
+  "pages_live": 10,
   "pages_total": 10
  },
  "instagram": [
@@ -37,8 +37,8 @@
    "connected": true,
    "followers": 2,
    "posts": 11,
-   "views_7d": 101,
-   "reach_7d": 88,
+   "views_7d": 103,
+   "reach_7d": 89,
    "avg_views": 9
   },
   {
@@ -50,7 +50,7 @@
    "connected": true,
    "followers": 1,
    "posts": 15,
-   "views_7d": 84,
+   "views_7d": 85,
    "reach_7d": 70,
    "avg_views": 6
   },
@@ -64,7 +64,7 @@
    "followers": 1,
    "posts": 16,
    "views_7d": 287,
-   "reach_7d": 240,
+   "reach_7d": 241,
    "avg_views": 18
   },
   {
@@ -86,45 +86,86 @@
    "platform": "youtube",
    "label": "Clips",
    "style": "Studio",
-   "connected": false,
-   "note": "channel not created yet"
+   "connected": true,
+   "handle": "@baileyvanclips",
+   "url": "https://www.youtube.com/channel/UCa8pX1d372b-eSgZg2W3gSQ",
+   "followers": 0,
+   "total_views": 100,
+   "posts": 7,
+   "views_7d": 123,
+   "avg_views": 18
   },
   {
    "platform": "youtube",
-   "label": "Income",
+   "label": "Online Business",
    "style": "Money Breakdown",
-   "connected": false,
-   "note": "channel not created yet"
+   "connected": true,
+   "handle": "@baileyvannonlinebusinessclips",
+   "url": "https://www.youtube.com/channel/UCdZ02uQJI8cBFGy2t9BwemA",
+   "followers": 0,
+   "total_views": 78,
+   "posts": 8,
+   "views_7d": 104,
+   "avg_views": 13
   },
   {
    "platform": "youtube",
-   "label": "Tips",
-   "style": "Step-by-Step",
-   "connected": false,
-   "note": "channel not created yet"
+   "label": "Sell With AI",
+   "style": "Loud",
+   "connected": true,
+   "handle": "@baileyvannsellwithaiclips",
+   "url": "https://www.youtube.com/channel/UCUbL1RjlUWJ8mcyeiYS4BAg",
+   "followers": 1,
+   "total_views": 177,
+   "posts": 9,
+   "views_7d": 183,
+   "avg_views": 20
   },
   {
    "platform": "youtube",
    "label": "Shorts",
-   "style": "Loud",
-   "connected": false,
-   "note": "channel not created yet"
+   "style": "Step-by-Step",
+   "connected": true,
+   "handle": "@baileyvan-shorts",
+   "url": "https://www.youtube.com/channel/UCqj6vZuDBPWA7MfXath6VBQ",
+   "followers": 0,
+   "total_views": 732,
+   "posts": 12,
+   "views_7d": 736,
+   "avg_views": 61
   },
   {
    "platform": "youtube",
    "label": "Learn",
    "style": "Soft Aesthetic",
-   "connected": false,
-   "note": "channel not created yet"
+   "connected": true,
+   "handle": "@learnwithbaileyvann",
+   "url": "https://www.youtube.com/channel/UCJLlDKUEoHYkj7qUotwch7w",
+   "followers": 1,
+   "total_views": 443,
+   "posts": 9,
+   "views_7d": 450,
+   "avg_views": 50
   }
  ],
  "top": [
+  {
+   "platform": "youtube",
+   "page": "Shorts",
+   "title": "building a digital product business",
+   "url": "https://youtu.be/VcBbOUNuh2M",
+   "thumb": "https://i.ytimg.com/vi/VcBbOUNuh2M/mqdefault.jpg",
+   "views": 245,
+   "likes": 1,
+   "comments": 0,
+   "published": "2026-12-07T13:00:55Z"
+  },
   {
    "platform": "instagram",
    "page": "Learn",
    "title": "Want to start selling digital products on Etsy? 🛍️💻  Here's a simple 4-step roadmap to get",
    "url": "https://www.instagram.com/reel/Dgh1_mFBn74/",
-   "thumb": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/942836318_18105399749135896_2643660523888996136_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VN7xTmTAuEYQ7kNvwETMqtj&_nc_oc=AdoMyxEis-N5OUcleUvPSUmWHdHq8eLf2fCM4e94B85ZT5nNmytYQ07E4lN4UiqaF7E&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=j-yUatuHOIPbY8X0frjpIQ&_nc_tpa=Q5bMBQKNJt55DfcAeszMenTBHsn3ZQbwkHy_6CYunCqOvj-opUaX90Ts-3vx53EM_NgNzZrFVOFAtXK9uA&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWmWDTeaaCExbLqL_WjhbqPqNxx7dUUvKBOLJ6jKPsi-g&oe=6B1EBF8E",
+   "thumb": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/942836318_18105399749135896_2643660523888996136_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=VN7xTmTAuEYQ7kNvwGa9eBL&_nc_oc=AdpwCLWHD2Nua5ztExataPSW0qn6s2df83aLyIMq6T8FdEf60N4HVXCkhJSPjHAGdBY&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=8vVSY1S9dXB0wgp5kqU0jg&_nc_tpa=Q5bMBQLn63mWUscIBkyJNqUvpWN4sl8J3QCKIZHEGWq2UEnJYDR5sRVMowUjTBP53StudRhUhWHWE4fRYg&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWlOhzxHT_023V5xkpZZ4WGVWexG9l_xYnoAWyV1f8w7g&oe=6B1EBF8E",
    "views": 128,
    "reach": 117,
    "likes": 2,
@@ -134,60 +175,37 @@
    "published": "2026-12-04T13:46:59+0000"
   },
   {
-   "platform": "instagram",
-   "page": "Sell with AI",
-   "title": "5 ways one niche can pay you:  1. Digital products 2. Affiliate marketing 3. Brand sponsor",
-   "url": "https://www.instagram.com/reel/Dgm6X3vvQb0/",
-   "thumb": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/945400247_18066423284538780_6621879036903076952_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=J_0pRQFaYcMQ7kNvwFEadbs&_nc_oc=AdpZ498OuBuHx-0CXYbzKTmYX28cxTNK6fIGA880iRX4fybyNhDfqioO5jaRc7PZWRM&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=wzYYEXQFSPwwH4NPiXhDzQ&_nc_tpa=Q5bMBQIbWw3BmXHTPeI4cn0d4dQdf4IK2WCsu_sXo1tLLbPRN3MXAlR2HVyWqoK4mWZHeO2Ht7viPr3fDw&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQWRIv9xuDzM-A8JQhteqlUJffRSssKiATjXT3k23fGGGQ&oe=6B1EA059",
-   "views": 86,
-   "reach": 75,
-   "likes": 3,
+   "platform": "youtube",
+   "page": "Learn",
+   "title": "Free course on building a digital product business 👇Link in the pinned comment / channel",
+   "url": "https://youtu.be/kRam9HBJLjE",
+   "thumb": "https://i.ytimg.com/vi/kRam9HBJLjE/mqdefault.jpg",
+   "views": 116,
+   "likes": 1,
    "comments": 0,
-   "saves": 2,
-   "shares": 1,
-   "published": "2026-12-06T13:00:47+0000"
+   "published": "2026-12-08T16:00:28Z"
   },
   {
-   "platform": "instagram",
-   "page": "Sell with AI",
-   "title": "$27. That's the bare minimum anything usually costs on her own site.  On Etsy you play by ",
-   "url": "https://www.instagram.com/reel/DgnO7oEFMs9/",
-   "thumb": "https://scontent-sea5-2.cdninstagram.com/v/t51.82787-15/944570053_18066451664538780_4184602144495095771_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=MnWTFgJCtaQQ7kNvwGVHhzX&_nc_oc=Ado_M1071YeGdBaxZcNdVV_lAP_QQ8s_zOb-CPJGUFzorr1W6cCJd8i7fi_CfTYDXFM&_nc_zt=23&_nc_ht=scontent-sea5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=wzYYEXQFSPwwH4NPiXhDzQ&_nc_tpa=Q5bMBQJEjcL5lBrupeDryzD0090dQ3dP4YHxP3PGkk0fCqzvk6VgrRaspYOqvlPArJzbPbD_gQfeLSQw7g&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVXkDwnNcW33wxmV1hGEkJ0Psp59-GOxLRj2aFW-Vyb9w&oe=6B1EA23E",
-   "views": 60,
-   "reach": 52,
+   "platform": "youtube",
+   "page": "Shorts",
+   "title": "Free course on building a digital product business 👇Link in the pinned comment / channel",
+   "url": "https://youtu.be/kmVOY7gF7u4",
+   "thumb": "https://i.ytimg.com/vi/kmVOY7gF7u4/mqdefault.jpg",
+   "views": 103,
    "likes": 0,
    "comments": 0,
-   "saves": 3,
-   "shares": 0,
-   "published": "2026-12-06T16:00:33+0000"
+   "published": "2026-12-08T13:00:19Z"
   },
   {
-   "platform": "instagram",
+   "platform": "youtube",
    "page": "Learn",
-   "title": "No camera. No mic. No studio.  Just a phone, a free editor, and consistency.  $0 to first ",
-   "url": "https://www.instagram.com/reel/DgjzUcDnKjv/",
-   "thumb": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/942576512_18105575681135896_5971130699220787291_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=udF8ET-TuDIQ7kNvwESZglI&_nc_oc=AdoLYCcccur8Z9nm8SaQ6cosjp0W7DutGALA1C0Y89dmjKvhddFbGJ-xw8yBLS2m5u8&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=j-yUatuHOIPbY8X0frjpIQ&_nc_tpa=Q5bMBQLy4SK1KLMzSthUqEJ60mGlGZmeMTUpEDdzoYcthlr4saC-2_wJjiRheqV0DGon3XGsRg46E9Uy2g&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQXT5wm8R74Xc6SY0zt-1nHkQShLQ93WLTy9BbzshOaQEA&oe=6B1E9927",
-   "views": 53,
-   "reach": 49,
+   "title": "Free course on building a digital product business 👇Link in the pinned comment /",
+   "url": "https://youtu.be/np6urBNmjlQ",
+   "thumb": "https://i.ytimg.com/vi/np6urBNmjlQ/mqdefault.jpg",
+   "views": 103,
    "likes": 1,
-   "comments": 0,
-   "saves": 1,
-   "shares": 0,
-   "published": "2026-12-05T08:01:39+0000"
-  },
-  {
-   "platform": "instagram",
-   "page": "Sell with AI",
-   "title": "180 sales a month vs 0.  Before you spend time and AI credits creating something, find pro",
-   "url": "https://www.instagram.com/reel/DgpfLb_nMaV/",
-   "thumb": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/941207189_18066614867538780_178768717111539352_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=3ujp5FQS5rAQ7kNvwFXtpnS&_nc_oc=AdoF5wW8y9XDHuC1ujYSvBYv7Z1121ekQgLJM5QUXesz19HuLVhoVsSQfr2EU_9FTxo&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=wzYYEXQFSPwwH4NPiXhDzQ&_nc_tpa=Q5bMBQLOhDiEpz3FZmaU_7i87lPnmiZMFQHlGtpGNFVDjbP-IIdIITsNqTimDnNZoQVL1mx-BzUIZIs7nQ&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQX79x1U_SS5dqW9eMrZSmpOC62Y3ZLaetPzq5O50peapg&oe=6B1EB2B7",
-   "views": 37,
-   "reach": 30,
-   "likes": 1,
-   "comments": 0,
-   "saves": 0,
-   "shares": 1,
-   "published": "2026-12-07T13:00:52+0000"
+   "comments": 1,
+   "published": "2026-12-07T07:54:02Z"
   }
  ],
  "warnings": []
