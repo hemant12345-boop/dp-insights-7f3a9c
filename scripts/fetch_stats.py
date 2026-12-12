@@ -128,24 +128,32 @@ def fetch_youtube(cfg):
         recent_views = 0
         vids = []
         if uploads:
-            pl = get(
-                f"{YT}/playlistItems",
-                {
+            vid_ids = []
+            page_token = ""
+            for _ in range(20):  # page through the whole uploads playlist
+                params = {
                     "part": "contentDetails",
                     "playlistId": uploads,
-                    "maxResults": 20,
+                    "maxResults": 50,
                     "key": key,
-                },
-            )
-            vid_ids = [
-                i["contentDetails"]["videoId"] for i in (pl or {}).get("items", [])
-            ]
-            if vid_ids:
+                }
+                if page_token:
+                    params["pageToken"] = page_token
+                pl = get(f"{YT}/playlistItems", params)
+                if not pl:
+                    break
+                vid_ids += [
+                    i["contentDetails"]["videoId"] for i in pl.get("items", [])
+                ]
+                page_token = pl.get("nextPageToken", "")
+                if not page_token:
+                    break
+            for chunk_start in range(0, len(vid_ids), 50):
                 vd = get(
                     f"{YT}/videos",
                     {
                         "part": "snippet,statistics",
-                        "id": ",".join(vid_ids),
+                        "id": ",".join(vid_ids[chunk_start:chunk_start + 50]),
                         "key": key,
                     },
                 )
@@ -365,6 +373,7 @@ def main():
         "instagram": ig_cards,
         "youtube": yt_cards,
         "top": top,
+        "all_posts": sorted(all_posts, key=lambda p: p.get("views", 0), reverse=True),
         "warnings": warnings,
     }
 

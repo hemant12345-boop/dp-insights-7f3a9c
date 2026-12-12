@@ -150,6 +150,11 @@ footer b{color:var(--blush)}
 </section>
 
 <section>
+  <h2>Every post</h2>
+  <div class="rank" id="all"></div>
+</section>
+
+<section>
   <h2>Between us</h2>
   <div class="notes">
     <div class="pad">
@@ -244,6 +249,20 @@ function render(d) {
       <div class="v"><b>${fmt(p.views)}</b><small>views</small></div>
     </a>`;
   }).join('') : '<div class="empty">Nothing published yet — this fills up as the clips go live.</div>';
+
+  const allp = d.all_posts || [];
+  $('all').innerHTML = allp.length ? allp.map((p, i) => {
+    const bits = [p.platform === 'instagram' ? 'Instagram' : 'YouTube', p.page];
+    return `<a class="row" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="pos">${i+1}</div>
+      ${p.thumb ? `<img class="thumb" src="${esc(p.thumb)}" alt="" loading="lazy">` : '<div class="thumb"></div>'}
+      <div class="meta">
+        <div class="t">${esc(p.title)}</div>
+        <div class="tags">${bits.map(esc).join(' · ')}</div>
+      </div>
+      <div class="v"><b>${fmt(p.views)}</b><small>views</small></div>
+    </a>`;
+  }).join('') : '<div class="empty">No posts yet.</div>';
 
   $('ig').innerHTML = (d.instagram || []).map(card).join('');
   $('yt').innerHTML = (d.youtube  || []).map(card).join('');
