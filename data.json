@@ -5,11 +5,12 @@
   "manager": "Hemant",
   "funnel_url": "https://www.digitallypurposed.com/free-course-coaching"
  },
- "updated": "2026-12-12T16:16:02+00:00",
+ "updated": "2026-12-12T16:23:41+00:00",
  "refresh_hours": 12,
  "totals": {
   "followers": 21,
-  "views_7d": 3037,
+  "views_all": 3600,
+  "views_7d": 3143,
   "posts": 171,
   "pages_live": 10,
   "pages_total": 10
@@ -24,9 +25,10 @@
    "connected": true,
    "followers": 2,
    "posts": 22,
+   "views_all": 162,
    "views_7d": 118,
    "reach_7d": 109,
-   "avg_views": 8
+   "avg_views": 7
   },
   {
    "platform": "instagram",
@@ -37,6 +39,7 @@
    "connected": true,
    "followers": 2,
    "posts": 15,
+   "views_all": 196,
    "views_7d": 149,
    "reach_7d": 127,
    "avg_views": 13
@@ -50,9 +53,10 @@
    "connected": true,
    "followers": 1,
    "posts": 21,
+   "views_all": 104,
    "views_7d": 40,
    "reach_7d": 35,
-   "avg_views": 4
+   "avg_views": 5
   },
   {
    "platform": "instagram",
@@ -63,9 +67,10 @@
    "connected": true,
    "followers": 1,
    "posts": 27,
-   "views_7d": 189,
-   "reach_7d": 160,
-   "avg_views": 9
+   "views_all": 356,
+   "views_7d": 293,
+   "reach_7d": 250,
+   "avg_views": 13
   },
   {
    "platform": "instagram",
@@ -76,6 +81,7 @@
    "connected": true,
    "followers": 2,
    "posts": 18,
+   "views_all": 261,
    "views_7d": 65,
    "reach_7d": 55,
    "avg_views": 14
@@ -91,6 +97,7 @@
    "url": "https://www.youtube.com/channel/UCa8pX1d372b-eSgZg2W3gSQ",
    "followers": 1,
    "total_views": 185,
+   "views_all": 185,
    "posts": 9,
    "views_7d": 185,
    "avg_views": 21
@@ -104,6 +111,7 @@
    "url": "https://www.youtube.com/channel/UCdZ02uQJI8cBFGy2t9BwemA",
    "followers": 2,
    "total_views": 285,
+   "views_all": 285,
    "posts": 9,
    "views_7d": 286,
    "avg_views": 32
@@ -117,6 +125,7 @@
    "url": "https://www.youtube.com/channel/UCUbL1RjlUWJ8mcyeiYS4BAg",
    "followers": 4,
    "total_views": 307,
+   "views_all": 307,
    "posts": 10,
    "views_7d": 307,
    "avg_views": 31
@@ -129,9 +138,10 @@
    "handle": "@baileyvan-shorts",
    "url": "https://www.youtube.com/channel/UCqj6vZuDBPWA7MfXath6VBQ",
    "followers": 3,
-   "total_views": 983,
+   "total_views": 984,
+   "views_all": 984,
    "posts": 21,
-   "views_7d": 894,
+   "views_7d": 896,
    "avg_views": 45
   },
   {
@@ -143,6 +153,7 @@
    "url": "https://www.youtube.com/channel/UCJLlDKUEoHYkj7qUotwch7w",
    "followers": 3,
    "total_views": 760,
+   "views_all": 760,
    "posts": 19,
    "views_7d": 804,
    "avg_views": 42
@@ -176,7 +187,7 @@
    "page": "Learn",
    "title": "Want to start selling digital products on Etsy? 🛍️💻  Here's a simple 4-step roadmap to get",
    "url": "https://www.instagram.com/reel/Dgh1_mFBn74/",
-   "thumb": "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/942836318_18105399749135896_2643660523888996136_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=0CHL3ZK2wOsQ7kNvwFbQgdc&_nc_oc=AdoH5-X2KiP60bNVzAaie2zgVJtyzO8iUmoUGOovEnpM74CCq1LE8baAJ7XtW-FHUho&_nc_zt=23&_nc_ht=scontent-ord5-2.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BRkk_xLykryC27VP9xOpVw&_nc_tpa=Q5bMBQI7kr2vKocOu1WJE8A1r-HkCtVQ7iL40ba37FtYNX--vFYgCyKleEXG9KIliNKzvfWWzIpZVxxdHw&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVLqwVSyz3yjbrMTMR_ppnamMuYK3uNOao9XgQ7DP5X5Q&oe=6B235CCE",
+   "thumb": "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/942836318_18105399749135896_2643660523888996136_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D&_nc_ohc=0CHL3ZK2wOsQ7kNvwHwy0lS&_nc_oc=Adr_eURklTEXCHDxUr_9qlvbTE67VnAGR6w-CqtsIq-0ASDLr3rpLtSLjxTc2LJloHU&_nc_zt=23&_nc_ht=scontent-sea5-1.cdninstagram.com&edm=AFF3FJ0EAAAA&_nc_gid=BsmpxSP2nHCoJ8X3fSHUIQ&_nc_tpa=Q5bMBQLE0LAM5e82Lr4S9oYSmolk1f3eJJq--DuoextZ1dr_NJ6-HDza5zkcii4tE8M0UGhojvOPt780xw&_nc_ct=FQQ1Ciw8FQoVBAAAAA&oh=00_AQVk54oFXAOPWCIlbyikOH9zB-dOtmCuxwJg6dRf_lb4mw&oe=6B235CCE",
    "views": 128,
    "reach": 117,
    "likes": 2,
