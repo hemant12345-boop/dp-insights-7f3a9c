@@ -34,9 +34,9 @@ UA = {"User-Agent": "bailey-dash/2.0"}
 warnings = []
 
 
-def get(url, params, quiet=False):
+def get(url, params=None, quiet=False):
     """GET json. Returns None on any failure, recording a warning."""
-    full = url + "?" + urllib.parse.urlencode(params)
+    full = (url + "?" + urllib.parse.urlencode(params)) if params else url
     try:
         req = urllib.request.Request(full, headers=UA)
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -183,6 +183,7 @@ def fetch_youtube(cfg):
                 "url": f"https://www.youtube.com/channel/{c['channel_id']}",
                 "followers": num(st.get("subscriberCount")),
                 "total_views": num(st.get("viewCount")),
+                "views_all": num(st.get("viewCount")),
                 "posts": num(st.get("videoCount")),
                 "views_7d": recent_views,
                 "avg_views": round(sum(vids) / len(vids)) if vids else 0,
@@ -258,22 +259,32 @@ def fetch_instagram(cfg):
             )
             continue
 
-        media = get(
+        # page through ALL media so day-1 totals are complete
+        media_items = []
+        page = get(
             f"{GRAPH}/{ig_id}/media",
             {
                 "fields": (
                     "id,caption,media_type,media_product_type,permalink,"
                     "timestamp,like_count,comments_count,thumbnail_url,media_url"
                 ),
-                "limit": 20,
+                "limit": 50,
                 "access_token": token,
             },
         )
+        guard = 0
+        while page and page.get("data"):
+            media_items.extend(page["data"])
+            nxt = (page.get("paging") or {}).get("next")
+            guard += 1
+            if not nxt or guard >= 20:
+                break
+            page = get(nxt)
 
         views_7d = 0
         reach_7d = 0
         seen = []
-        for m in (media or {}).get("data", []):
+        for m in media_items:
             vals = media_insights(m["id"], token)
             views = num(vals.get("views"))
             reach = num(vals.get("reach"))
@@ -311,6 +322,7 @@ def fetch_instagram(cfg):
                 "connected": True,
                 "followers": num(me.get("followers_count")),
                 "posts": num(me.get("media_count")),
+                "views_all": sum(seen),
                 "views_7d": views_7d,
                 "reach_7d": reach_7d,
                 "avg_views": round(sum(seen) / len(seen)) if seen else 0,
@@ -344,6 +356,7 @@ def main():
         "refresh_hours": cfg.get("refresh_hours", 12),
         "totals": {
             "followers": sum(num(c.get("followers")) for c in cards),
+            "views_all": sum(num(c.get("views_all")) for c in live),
             "views_7d": sum(num(c.get("views_7d")) for c in live),
             "posts": sum(num(c.get("posts")) for c in live),
             "pages_live": len(live),

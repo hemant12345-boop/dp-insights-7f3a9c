@@ -221,7 +221,7 @@ function render(d) {
   const t = d.totals || {};
   $('kpis').innerHTML = [
     [fmt(t.followers), 'followers across all pages'],
-    [fmt(t.views_7d),  'views in the last 7 days'],
+    [fmt(t.views_all || 0),  'total views since day 1'],
     [fmt(t.posts),     'clips published'],
     [t.pages_live + '/' + t.pages_total, 'pages live']
   ].map(([n,k]) => `<div class="kpi"><div class="n">${n}</div><div class="k">${k}</div></div>`).join('');
@@ -271,7 +271,7 @@ function card(p) {
 
   return `<a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">${head}
     <div class="mini">
-      <div><b>${fmt(p.views_7d)}</b>7d views</div>
+      <div><b>${fmt(p.views_all || 0)}</b>total views</div>
       <div><b>${fmt(p.avg_views)}</b>avg/clip</div>
       <div><b>${fmt(p.posts)}</b>posted</div>
     </div></a>`;
