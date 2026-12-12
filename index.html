@@ -57,6 +57,8 @@ h2{
   padding:11px 15px;text-decoration:none;color:inherit;transition:background .15s;
 }
 .row:hover{background:var(--surf2)}
+#all .extra{display:none}
+#all.show-all .extra{display:grid}
 .pos{font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .thumb{width:52px;height:52px;border-radius:9px;object-fit:cover;background:var(--surf2)}
 .meta{min-width:0}
@@ -152,6 +154,7 @@ footer b{color:var(--blush)}
 <section>
   <h2>Every post</h2>
   <div class="rank" id="all"></div>
+  <button id="allMore" style="display:none;margin-top:12px;height:38px">Show all</button>
 </section>
 
 <section>
@@ -251,9 +254,10 @@ function render(d) {
   }).join('') : '<div class="empty">Nothing published yet — this fills up as the clips go live.</div>';
 
   const allp = d.all_posts || [];
+  $('all').className = 'rank';
   $('all').innerHTML = allp.length ? allp.map((p, i) => {
     const bits = [p.platform === 'instagram' ? 'Instagram' : 'YouTube', p.page];
-    return `<a class="row" href="${esc(p.url)}" target="_blank" rel="noopener">
+    return `<a class="row${i >= 5 ? ' extra' : ''}" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="pos">${i+1}</div>
       ${p.thumb ? `<img class="thumb" src="${esc(p.thumb)}" alt="" loading="lazy">` : '<div class="thumb"></div>'}
       <div class="meta">
@@ -263,6 +267,17 @@ function render(d) {
       <div class="v"><b>${fmt(p.views)}</b><small>views</small></div>
     </a>`;
   }).join('') : '<div class="empty">No posts yet.</div>';
+  const moreBtn = $('allMore');
+  if (allp.length > 5) {
+    moreBtn.style.display = 'inline-flex';
+    moreBtn.textContent = `Show all ${allp.length} posts`;
+    moreBtn.onclick = () => {
+      const open = $('all').classList.toggle('show-all');
+      moreBtn.textContent = open ? 'Show less' : `Show all ${allp.length} posts`;
+    };
+  } else {
+    moreBtn.style.display = 'none';
+  }
 
   $('ig').innerHTML = (d.instagram || []).map(card).join('');
   $('yt').innerHTML = (d.youtube  || []).map(card).join('');
